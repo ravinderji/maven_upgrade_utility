@@ -1,0 +1,8 @@
+# requirements.txt
+# This file lists all Python dependencies required to run the Maven Upgrade Utility.
+# Install with: pip install -r requirements.txt
+# Author: [Your Name]
+
+requests
+openpyxl
+lxml

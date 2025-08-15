@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/compatibility_rules.schema.json",
+  "title": "Maven Upgrade Utility Compatibility Rules",
+  "description": "Schema for compatibility_rules.json used to drive compatibility checks and guidance.",
+  "type": "object",
+  "properties": {
+    "java_version_requirements": {
+      "type": "object",
+      "description": "Java version requirements keyed by Maven coordinates (groupId:artifactId).",
+      "propertyNames": { "pattern": "^[^:]+:[^:]+$" },
+      "additionalProperties": {
+        "type": "object",
+        "description": "Map of version patterns to Java requirements (e.g., 6.x -> Java 17+).",
+        "additionalProperties": {
+          "type": "string",
+          "description": "Human-readable Java requirement (e.g., 'Java 17+')."
+        }
+      }
+    },
+    "inter_dependency_rules": {
+      "type": "object",
+      "description": "Named sets of cross-artifact compatibility rules.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "description": { "type": "string" },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "One compatibility rule mapping component names to version patterns plus a compatibility directive.",
+              "properties": {
+                "compatibility": {
+                  "type": "string",
+                  "enum": ["required", "incompatible", "warn"],
+                  "description": "Relationship directive: required (must match), incompatible (conflict), or warn (advisory)."
+                },
+                "notes": { "type": "string", "description": "Optional notes or rationale." }
+              },
+              "additionalProperties": {
+                "type": "string",
+                "description": "Version pattern for a component (e.g., 'spring_boot': '3.x', 'spring_framework': '6.x')."
+              },
+              "required": ["compatibility"]
+            }
+          }
+        },
+        "required": ["rules"]
+      }
+    },
+    "version_patterns": {
+      "type": "object",
+      "description": "Generic cross-cutting version rules and thresholds.",
+      "properties": {
+        "major_version_mismatch": {
+          "type": "object",
+          "properties": {
+            "description": { "type": "string" },
+            "threshold": { "type": "integer", "minimum": 0, "default": 1, "description": "Max allowed difference in major versions within the same group before warning." }
+          },
+          "additionalProperties": true
+        },
+        "deprecated_versions": {
+          "type": "object",
+          "description": "Optional list of deprecated or EOL versions.",
+          "properties": {
+            "description": { "type": "string" },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "groupId": { "type": "string" },
+                  "artifactId": { "type": "string" },
+                  "versions": { "type": "array", "items": { "type": "string" } }
+                },
+                "required": ["groupId", "artifactId"],
+                "additionalProperties": true
+              }
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "app_server_rules": {
+      "type": "object",
+      "description": "Compatibility rules against application servers (e.g., Tomcat, WebLogic, WildFly).",
+      "properties": {
+        "incompatibilities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "server": { "type": "string", "description": "App server name (e.g., tomcat, weblogic)." },
+              "server_version": { "type": "string", "description": "Version pattern (e.g., 9.x, 12.2.x)." },
+              "dependency": { "type": "string", "description": "Maven coordinate 'groupId:artifactId'." },
+              "version": { "type": "string", "description": "Dependency version pattern (e.g., 6.x)." },
+              "message": { "type": "string" }
+            },
+            "required": ["server", "dependency"],
+            "additionalProperties": true
+          }
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "server": { "type": "string" },
+              "server_version": { "type": "string" },
+              "dependency": { "type": "string" },
+              "version": { "type": "string" },
+              "compatibility": { "type": "string", "enum": ["required", "warn", "incompatible"], "default": "required" },
+              "message": { "type": "string" }
+            },
+            "required": ["server", "dependency"],
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true,
+  "examples": [
+    {
+      "java_version_requirements": {
+        "org.springframework.boot:spring-boot-starter-web": { "3.x": "Java 17+", "2.x": "Java 8+" },
+        "org.springframework:spring-context": { "6.x": "Java 17+", "5.x": "Java 8+" }
+      },
+      "inter_dependency_rules": {
+        "spring_boot_spring_framework": {
+          "description": "Spring Boot version compatibility with Spring Framework",
+          "rules": [
+            { "spring_boot": "3.x", "spring_framework": "6.x", "compatibility": "required" },
+            { "spring_boot": "2.x", "spring_framework": "5.x", "compatibility": "required" }
+          ]
+        }
+      },
+      "version_patterns": {
+        "major_version_mismatch": { "description": "Warn about major version differences within the same group", "threshold": 1 }
+      }
+    }
+  ]
+}
+
+

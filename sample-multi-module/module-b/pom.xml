@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:project xmlns:ns0="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <ns0:modelVersion>4.0.0</ns0:modelVersion>
+    <ns0:parent>
+        <ns0:groupId>com.example</ns0:groupId>
+        <ns0:artifactId>sample-multi-module</ns0:artifactId>
+        <ns0:version>1.0-SNAPSHOT</ns0:version>
+    </ns0:parent>
+    <ns0:artifactId>module-b</ns0:artifactId>
+    <ns0:dependencies>
+        <ns0:dependency>
+            <ns0:groupId>junit</ns0:groupId>
+            <ns0:artifactId>junit</ns0:artifactId>
+            <ns0:version>${junit.version}</ns0:version>
+            <ns0:scope>test</ns0:scope>
+        </ns0:dependency>
+        <ns0:dependency>
+            <ns0:groupId>org.springframework.boot</ns0:groupId>
+            <ns0:artifactId>spring-boot-starter-web</ns0:artifactId>
+            <ns0:version>${spring.boot.version}</ns0:version>
+        </ns0:dependency>
+        <ns0:dependency>
+            <ns0:groupId>org.hibernate</ns0:groupId>
+            <ns0:artifactId>hibernate-entitymanager</ns0:artifactId>
+            <ns0:version>${hibernate.entitymanager.version}</ns0:version>
+        </ns0:dependency>
+         <ns0:dependency>
+            <ns0:groupId>org.hibernate</ns0:groupId>
+            <ns0:artifactId>hibernate-core</ns0:artifactId>
+            <ns0:version>${hibernate.core.version}</ns0:version>
+        </ns0:dependency>
+        <ns0:dependency>
+            <ns0:groupId>com.google.guava</ns0:groupId>
+            <ns0:artifactId>guava</ns0:artifactId>
+            <ns0:version>${guava.version}</ns0:version>
+        </ns0:dependency>
+    </ns0:dependencies>
+</ns0:project>

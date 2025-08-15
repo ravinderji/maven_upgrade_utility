@@ -1,0 +1,182 @@
+{
+  "java_version_requirements": {
+    "org.springframework.boot:spring-boot-starter-web": {
+      "3.x": "Java 17+",
+      "2.x": "Java 8+",
+      "1.x": "Java 8+"
+    },
+    "org.springframework:spring-context": {
+      "6.x": "Java 17+",
+      "5.x": "Java 8+",
+      "4.x": "Java 6+"
+    },
+    "org.hibernate:hibernate-core": {
+      "7.x": "Java 11+",
+      "6.x": "Java 11+",
+      "5.x": "Java 8+",
+      "4.x": "Java 6+"
+    },
+    "com.google.guava:guava": {
+      "32.x": "Java 11+",
+      "31.x": "Java 8+",
+      "33.x": "Java 11+"
+    },
+    "com.fasterxml.jackson.core:jackson-databind": {
+      "2.x": "Java 8+"
+    }
+  },
+  "inter_dependency_rules": {
+    "spring_framework_hibernate": {
+      "description": "Spring Framework version compatibility with Hibernate",
+      "rules": [
+        {"spring": "6.x", "hibernate": "6.x", "compatibility": "required"},
+        {"spring": "5.x", "hibernate": "5.x", "compatibility": "required"},
+        {"spring": "4.x", "hibernate": "4.x", "compatibility": "required"}
+      ]
+    },
+    "spring_boot_spring_framework": {
+      "description": "Spring Boot version compatibility with Spring Framework",
+      "rules": [
+        {"spring_boot": "3.x", "spring_framework": "6.x", "compatibility": "required"},
+        {"spring_boot": "2.x", "spring_framework": "5.x", "compatibility": "required"},
+        {"spring_boot": "1.x", "spring_framework": "4.x", "compatibility": "required"}
+      ]
+    },
+    "spring_boot_hibernate": {
+      "description": "Spring Boot version compatibility with Hibernate",
+      "rules": [
+        {"spring_boot": "3.x", "hibernate": "6.x", "compatibility": "required"},
+        {"spring_boot": "2.x", "hibernate": "5.x", "compatibility": "required"},
+        {"spring_boot": "1.x", "hibernate": "4.x", "compatibility": "required"}
+      ]
+    },
+    "spring_jackson": {
+      "description": "Spring Framework version compatibility with Jackson",
+      "rules": [
+        {"spring": "6.x", "jackson": "2.x", "compatibility": "required"},
+        {"spring": "5.x", "jackson": "2.x", "compatibility": "required"},
+        {"spring": "4.x", "jackson": "2.x", "compatibility": "required"}
+      ]
+    }
+  },
+  "version_patterns": {
+    "major_version_mismatch": {
+      "description": "Warn about major version differences within the same group",
+      "threshold": 1
+    },
+    "deprecated_versions": {
+      "description": "Warn about deprecated or end-of-life versions"
+    }
+  },
+  "app_server_rules": {
+    "incompatibilities": [
+      {
+        "server": "tomcat",
+        "server_version": "8.x",
+        "dependency": "org.springframework:spring-context",
+        "version": "6.x",
+        "message": "Spring 6.x requires a newer Servlet container than Tomcat 8.x"
+      },
+      {
+        "server": "tomcat",
+        "server_version": "9.x",
+        "dependency": "org.springframework.boot:spring-boot-starter-web",
+        "version": "3.x",
+        "message": "Spring Boot 3.x (Jakarta) is incompatible with Tomcat 9.x (javax.*)"
+      },
+      {
+        "server": "weblogic",
+        "server_version": "12.x",
+        "dependency": "org.springframework.boot:spring-boot-starter-web",
+        "version": "3.x",
+        "message": "Spring Boot 3.x (Jakarta EE 9+) is generally not supported on WebLogic 12.x"
+      },
+      {
+        "server": "wildfly",
+        "server_version": "26.x",
+        "dependency": "org.springframework.boot:spring-boot-starter-web",
+        "version": "3.x",
+        "message": "Spring Boot 3.x requires Jakarta; use WildFly versions with Jakarta EE 9+ support"
+      },
+      {
+        "server": "tomcat",
+        "server_version": "9.x",
+        "dependency": "org.springframework:spring-context",
+        "version": "6.x",
+        "message": "Spring Framework 6.x (Jakarta) is incompatible with Tomcat 9.x (javax.*)"
+      },
+      {
+        "server": "tomcat",
+        "server_version": "10.x",
+        "dependency": "org.springframework.boot:spring-boot-starter-web",
+        "version": "2.x",
+        "message": "Spring Boot 2.x (javax.*) is incompatible with Tomcat 10.x (Jakarta)"
+      },
+      {
+        "server": "tomcat",
+        "server_version": "10.x",
+        "dependency": "org.springframework:spring-context",
+        "version": "5.x",
+        "message": "Spring Framework 5.x (javax.*) is incompatible with Tomcat 10.x (Jakarta)"
+      }
+    ],
+    "requirements": [
+      {
+        "server": "weblogic",
+        "server_version": "12.x",
+        "dependency": "org.hibernate:hibernate-core",
+        "version": "5.x",
+        "compatibility": "required",
+        "message": "Verify JPA provider compatibility on WebLogic 12.x"
+      },
+      {
+        "server": "tomcat",
+        "server_version": "10.x",
+        "dependency": "jakarta.servlet:jakarta.servlet-api",
+        "version": "5.x",
+        "compatibility": "required",
+        "message": "Tomcat 10 uses Jakarta Servlet 5; ensure jakarta.servlet-api 5.x is present"
+      },
+      {
+        "server": "weblogic",
+        "server_version": "12.x",
+        "dependency": "org.springframework.boot:spring-boot-starter-web",
+        "version": "2.x",
+        "compatibility": "required",
+        "message": "Use Spring Boot 2.x on WebLogic 12.x"
+      },
+      {
+        "server": "tomcat",
+        "server_version": "10.x",
+        "dependency": "org.springframework.boot:spring-boot-starter-web",
+        "version": "3.x",
+        "compatibility": "required",
+        "message": "Use Spring Boot 3.x (Jakarta) with Tomcat 10.x"
+      },
+      {
+        "server": "tomcat",
+        "server_version": "9.x",
+        "dependency": "org.springframework.boot:spring-boot-starter-web",
+        "version": "2.x",
+        "compatibility": "required",
+        "message": "Use Spring Boot 2.x (javax) with Tomcat 9.x"
+      },
+      {
+        "server": "tomcat",
+        "server_version": "10.x",
+        "dependency": "org.springframework:spring-context",
+        "version": "6.x",
+        "compatibility": "required",
+        "message": "Spring Framework 6.x (Jakarta) is compatible with Tomcat 10.x"
+      },
+      {
+        "server": "tomcat",
+        "server_version": "10.x",
+        "dependency": "org.hibernate:hibernate-core",
+        "version": "6.x",
+        "compatibility": "required",
+        "message": "Hibernate 6.x (Jakarta Persistence) is compatible with Tomcat 10.x"
+      }
+    ]
+  }
+}
